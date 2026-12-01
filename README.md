@@ -1,20 +1,17 @@
 # abhaybhandarkar.github.io
 
-My personal portfolio — computer vision, neurosymbolic AI, explainability and multimodal ML.
+My personal website — multimodal AI, computer vision and generative modeling.
 
 Live: https://abhaybhandarkar.github.io/
 
 ## Stack
-Static site, no build step. Plain HTML + CSS + a small vanilla JS file — GitHub Pages friendly.
+Static single page, no build step. GitHub Pages friendly.
 
-- `index.html` — home (hero, news, selected publications).
-- `publications.html` — full publications with Main / Undergrad tabs, pagination and a Google Scholar link.
-- `projects.html` — projects grid (paginated) and patents.
-- `experience.html` — experience timeline.
-- `blog.html` — writing.
-- `css/style.css` — design system, light/dark themes, animated aurora background, responsive layout.
-- `js/main.js` — theme toggle, publication tabs, scroll reveals, mobile nav, client-side pagination.
-- `images/`, `pdf/` — assets.
+- `js/data.js` — **all content** (bio, news, papers, experience, misc). Edit only this to update the site.
+- `js/main.js` — renders the content (typing name, news pager, paper tabs).
+- `index.html` — page shell.
+- `css/style.css` — styles.
+- `images/`, `pdf/` — assets. Paper thumbnails go in `images/papers/` and are set via `thumb` in `data.js`.
 
 ## Develop locally
 ```bash
