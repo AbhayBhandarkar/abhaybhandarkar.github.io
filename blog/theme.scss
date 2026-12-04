@@ -1,0 +1,80 @@
+/*-- scss:defaults --*/
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
+
+$font-family-sans-serif: "Source Serif 4", Georgia, serif;
+$font-family-monospace: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+$headings-font-family: "Space Mono", ui-monospace, monospace;
+$font-size-root: 18px;
+$body-color: #1a1a1a;
+$body-bg: #ffffff;
+$link-color: #2563eb;
+$primary: #2563eb;
+$headings-font-weight: 700;
+$grid-body-width: 720px;
+$code-color: #7a2b49;
+$code-bg: #f6f4ef;
+
+/*-- scss:rules --*/
+:root { --ink: #1a1a1a; --muted: #6b6b6b; --line: #e6e6e6; --accent: #2563eb; --paper: #faf8f3; }
+
+body { line-height: 1.72; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+p, li { font-size: 1.02rem; }
+a { text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+h2 { font-size: 1.45rem; margin-top: 3.2rem; padding-top: 0; border-bottom: none; letter-spacing: -0.01em; }
+h3 { font-size: 1.1rem; margin-top: 2.2rem; }
+h2, h3 { text-transform: lowercase; }
+h2.anchored::before { content: ""; display: block; width: 2.2rem; height: 3px; background: var(--accent); margin-bottom: 0.9rem; border-radius: 2px; }
+
+/* -------- site header (mirrors css/style.css on the main pages) -------- */
+.site-top-bar {
+  max-width: 1040px; margin: 0 auto; padding: 2rem 2.25rem 1.25rem; box-sizing: border-box;
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem 1rem;
+  border-bottom: 1px solid var(--line); font-family: "Space Mono", monospace;
+}
+.site-top-bar .name-link { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+.site-nav a { color: var(--ink); font-size: 1rem; }
+.site-nav a:hover, .site-nav a.active { color: var(--accent); text-decoration: none; }
+.back-to-blog {
+  display: block; max-width: 1040px; margin: 1.1rem auto 0; padding: 0 2.25rem; box-sizing: border-box;
+  font-family: "Space Mono", monospace; font-size: 0.8rem; color: var(--muted);
+}
+.site-foot {
+  max-width: 1040px; margin: 4rem auto 2rem; padding: 1.25rem 2.25rem 0; box-sizing: border-box;
+  border-top: 1px solid var(--line); display: flex; justify-content: space-between;
+  font-family: "Space Mono", monospace; font-size: 0.75rem; color: #999;
+}
+
+/* ------------------------------ title block ----------------------------- */
+#title-block-header { margin-top: 1.5rem; margin-bottom: 2rem; }
+#title-block-header .title { font-size: 2.15rem; line-height: 1.2; letter-spacing: -0.02em; text-transform: none; }
+#title-block-header .subtitle { font-family: "Source Serif 4", serif; font-style: italic; font-size: 1.2rem; color: #444; margin-top: 0.6rem; line-height: 1.5; }
+#title-block-header .quarto-categories { margin-top: 1rem; }
+#title-block-header .description { display: none; }
+.quarto-category { font-family: "Space Mono", monospace; font-size: 0.7rem; border-radius: 3px; background: #eef3fd; color: #24466e; border: none; padding: 0.15rem 0.55rem; }
+.quarto-title-meta { font-family: "Space Mono", monospace; font-size: 0.8rem; }
+.quarto-title-meta-heading { text-transform: lowercase; letter-spacing: 0.02em; color: #999; }
+
+/* ---------------------------------- toc --------------------------------- */
+#TOC, #quarto-margin-sidebar { font-family: "Space Mono", monospace; font-size: 0.78rem; }
+#toc-title { text-transform: lowercase; }
+
+/* --------------------------------- math --------------------------------- */
+.katex-display { margin: 1.4rem 0; padding: 1rem 0.75rem; background: var(--paper); border-radius: 6px; overflow-x: auto; }
+.katex { font-size: 1.08em; }
+
+/* ------------------------------ asides etc ------------------------------ */
+.callout { font-size: 0.95rem; }
+blockquote { border-left: 3px solid var(--accent); color: #333; font-size: 1.05rem; padding-left: 1rem; }
+figure figcaption, .figure-caption { font-family: "Space Mono", monospace; font-size: 0.75rem; color: var(--muted); line-height: 1.55; }
+
+@media (max-width: 768px) {
+  :root { font-size: 16px; }
+  .site-top-bar { padding: 1rem 0.9rem 0.75rem; }
+  .site-nav { gap: 0.3rem 0.9rem; }
+  .site-nav a { font-size: 0.9rem; }
+  .back-to-blog, .site-foot { padding-left: 0.9rem; padding-right: 0.9rem; }
+  #title-block-header .title { font-size: 1.65rem; }
+}

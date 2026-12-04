@@ -13,6 +13,14 @@ Static single page, no build step. GitHub Pages friendly.
 - `css/style.css` — styles.
 - `images/`, `pdf/` — assets. Paper thumbnails go in `images/papers/` and are set via `thumb` in `data.js`.
 
+## Blog
+Posts are written in [Quarto](https://quarto.org) and rendered in place, so the HTML is committed and Pages serves it directly.
+
+- `blog.html` lists posts from the `BLOG` array in `js/data.js`.
+- Each post lives in `blog/<slug>/index.qmd` (shared theme, header and footer in `blog/`).
+- New post: create `blog/<slug>/index.qmd`, run `quarto render blog`, commit `index.html` + `index_files/`, then add an entry to `BLOG`.
+- The LEGO post's interactive data comes from `blog/lego/_scripts/make_assets.py` (SAM ViT-H, EasyOCR, CLIP).
+
 ## Develop locally
 ```bash
 python3 -m http.server 8000

@@ -1,0 +1,20 @@
+# Blog posts. Each post lives in blog/<slug>/index.qmd and renders in place to index.html.
+# Render all posts: `quarto render blog`. Then list the post in BLOG inside js/data.js.
+project:
+  type: default
+  render:
+    - "*/index.qmd"
+
+format:
+  html:
+    theme: [cosmo, theme.scss]
+    toc: true
+    toc-title: "on this page"
+    toc-depth: 2
+    page-layout: article
+    html-math-method: katex
+    smooth-scroll: true
+    anchor-sections: true
+    link-external-newwindow: true
+    include-before-body: _header.html
+    include-after-body: _footer.html

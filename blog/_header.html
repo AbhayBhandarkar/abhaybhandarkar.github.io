@@ -1,0 +1,18 @@
+<div id="site-chrome">
+  <header class="site-top-bar">
+    <div class="name-block"><a href="../../index.html" class="name-link">Abhay Bhandarkar</a></div>
+    <nav class="site-nav">
+      <a href="../../index.html">home</a>
+      <a href="../../news.html">news</a>
+      <a href="../../index.html#research">research</a>
+      <a href="../../blog.html" class="active">blog</a>
+      <a href="../../experience.html">experience</a>
+      <a href="../../misc.html">misc</a>
+    </nav>
+  </header>
+  <a class="back-to-blog" href="../../blog.html">&larr; all posts</a>
+</div>
+<script>
+  // Quarto places includes inside <main>; lift the site header above the page grid so it spans the full width.
+  document.body.insertBefore(document.getElementById("site-chrome"), document.getElementById("quarto-content"));
+</script>

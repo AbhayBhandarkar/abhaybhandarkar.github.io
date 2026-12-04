@@ -1,0 +1,8 @@
+<footer class="site-foot" id="site-foot">
+  <span>&copy; <span id="year"></span> Abhay Bhandarkar</span>
+  <a href="../../blog.html">more posts &rarr;</a>
+</footer>
+<script>
+  document.body.appendChild(document.getElementById("site-foot"));
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>

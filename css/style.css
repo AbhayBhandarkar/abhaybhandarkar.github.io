@@ -173,6 +173,31 @@ html { scroll-behavior: smooth; }
 .paper-links a { color: var(--link); }
 .paper-blurb { color: var(--text-secondary); margin-top: 0.6rem; font-size: 0.9rem; }
 
+/* ------------------------------- blog ------------------------------ */
+.blog-list { display: flex; flex-direction: column; gap: 1.25rem; padding-top: 1.25rem; }
+.blog-card {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: center;
+  padding: 1rem;
+  margin: 0 -1rem;
+  border-radius: 8px;
+  color: var(--text);
+  transition: background 0.2s ease;
+}
+.blog-card:hover { background: var(--card-bg); color: var(--text); }
+.blog-thumb { border: 1px solid var(--card-border); border-radius: 6px; overflow: hidden; background: #fff; }
+.blog-thumb img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.blog-card:hover .blog-thumb img { transform: scale(1.03); }
+.blog-meta { margin: 0 0 0.3rem; font-size: 0.75rem; color: var(--text-muted); }
+.blog-title { margin: 0 0 0.5rem; font-size: 1.2rem; line-height: 1.35; color: var(--link); }
+.blog-card:hover .blog-title { text-decoration: underline; text-underline-offset: 3px; }
+.blog-blurb { margin: 0 0 0.6rem; font-size: 0.88rem; line-height: 1.65; color: var(--text-secondary); }
+.blog-tags { margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.blog-tag { padding: 0.05rem 0.5rem; border-radius: 3px; font-size: 0.72rem; background: #dde8f6; color: #24466e; }
+.blog-read { margin-left: auto; font-size: 0.8rem; color: var(--link); }
+
 /* ------------------------------- misc ------------------------------ */
 .misc-block {
   --cat-bg: #ece4d4; --cat-fg: #5a4a30; --cat-line: #d8c9a8;
@@ -245,6 +270,7 @@ html { scroll-behavior: smooth; }
   .bio-portrait img { width: 180px; height: 180px; }
   .paper-card { grid-template-columns: 1fr; gap: 0.75rem; }
   .paper-thumb-wrap { width: 100%; max-width: 480px; margin: 0 auto; }
+  .blog-card { grid-template-columns: 1fr; gap: 0.9rem; }
   .misc-block { grid-template-columns: 1fr; gap: 0.75rem; padding: 1.25rem 0; }
   .misc-head { position: static; }
   .misc-item { flex-direction: column; gap: 0.2rem; }

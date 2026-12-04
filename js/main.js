@@ -198,6 +198,33 @@
     });
   }
 
+  /* ------------------------------ blog ------------------------------ */
+  function renderBlog() {
+    var list = document.getElementById("blog-list");
+    BLOG.forEach(function (b) {
+      var card = el("a", "blog-card");
+      card.href = b.url;
+      var wrap = el("div", "blog-thumb");
+      var img = el("img");
+      img.src = b.thumb;
+      img.alt = "";
+      img.loading = "lazy";
+      wrap.appendChild(img);
+      card.appendChild(wrap);
+
+      var body = el("div", "blog-body");
+      body.appendChild(Object.assign(el("p", "blog-meta"), { textContent: b.date + (b.read ? " \u00b7 " + b.read : "") }));
+      body.appendChild(Object.assign(el("h3", "blog-title"), { textContent: b.title }));
+      body.appendChild(Object.assign(el("p", "blog-blurb"), { textContent: b.blurb }));
+      var tags = el("p", "blog-tags");
+      (b.tags || []).forEach(function (t) { tags.appendChild(Object.assign(el("span", "blog-tag"), { textContent: t })); });
+      tags.appendChild(Object.assign(el("span", "blog-read"), { textContent: "read \u2192" }));
+      body.appendChild(tags);
+      card.appendChild(body);
+      list.appendChild(card);
+    });
+  }
+
   function has(id) { return document.getElementById(id) !== null; }
 
   if (has("bio-text")) { renderBio(); typeName(); }
@@ -206,5 +233,6 @@
   if (has("paper-list")) renderPapers();
   if (has("experience-list")) renderExperience();
   if (has("misc")) renderMisc();
+  if (has("blog-list")) renderBlog();
   document.getElementById("year").textContent = new Date().getFullYear();
 })();

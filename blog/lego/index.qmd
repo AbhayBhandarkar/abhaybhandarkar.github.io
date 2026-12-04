@@ -1,0 +1,226 @@
+---
+title: "Taking a finished infographic apart"
+subtitle: "A friendly, hands-on tour of LEGO, our WACV 2027 paper on turning one flat image into pieces you can actually edit."
+author: "Abhay Bhandarkar"
+date: 2026-12-04
+date-format: "MMMM D, YYYY"
+description: "How LEGO turns a flat infographic into editable pieces, and why the real question is how many pieces you want."
+image: assets/healthy.jpg
+css: lego.css
+resources:
+  - assets/**
+  - lego.js
+---
+
+```{=html}
+<div class="lg-fig column-body-outset" id="fig-hero"></div>
+<p class="lg-cap">A real LEGO output on an AI-generated poster: a cleaned background, 10 picture pieces and 4 lines of real text. Press the button to pull it apart.</p>
+```
+
+Picture this. You ask an image model for a poster about healthy habits, and it hands you something lovely. Then you notice the title should say "Healthy Habits", the apple would look better in green, and the water bottle is in the wrong spot.
+
+Here's the catch: nothing in that image is an *object*. It's one sheet of pixels, like a photo of a printed poster. You can regenerate it and hope (and watch the fonts, the numbers and the layout quietly change along with the one thing you asked for), or you can open an image editor and start lassoing.
+
+**LEGO** is our attempt at a third option. It takes the finished picture and pulls it apart into pieces you can click, drag, recolor and retype in PowerPoint or any SVG editor, without generating anything new. The poster above is a real LEGO output.
+
+This post walks through how it works, with real outputs you can poke at along the way. It's joint work with Raghav Kaushik Ravi, Ji Li and Vineeth N Balasubramanian at Microsoft Research India.
+
+## The real question: how many pieces?
+
+You might expect the hard part to be *finding* objects. It isn't, really. Models like SAM ([Segment Anything](https://segment-anything.com/)) are already remarkably good at outlining things in images. The hard part is a question with no single right answer: **how finely should we cut?**
+
+Think about an actual LEGO car. If you want to repaint it, you want the whole car as one piece. If you want to swap the wheels, you want the wheels separate. If you're rebuilding it into a spaceship, you want every single brick. Same car, three right answers, and the right one depends on what you're about to do.
+
+Infographics work the same way. Cut too coarsely and the runner, his shadow and the circle behind him come out as one blob, so you can't move him on his own. Cut too finely and his shirt, shorts and each shoe become separate pieces, so moving "the runner" means grabbing eight things.
+
+### How SAM decides where to look
+
+SAM has an automatic mode that works a bit like dropping pins on a map. It lays a regular grid of points over the image, and for every pin it asks: *what object is this pin sitting on?* Each answer is a mask. Masks that are near-copies of each other get thrown away, and whatever survives is the set of pieces.
+
+The only knob LEGO touches is **how many pins**. We use five presets, C0 to C4, going from an 8 × 8 grid up to 40 × 40, and keep every other setting fixed. Drag the slider and watch the pins turn into pieces:
+
+```{=html}
+<div class="lg-fig column-body-outset" id="fig-granularity"></div>
+<p class="lg-cap">Real SAM (ViT-H) masks at each preset. Filled pins produced a piece that survived; hollow ones landed on something already found. Hover a piece to highlight it.</p>
+```
+
+With few pins, small things get missed simply because no pin landed on them. With many pins, big objects start to shatter into parts, and everything gets slower because each pin is one more question for SAM.
+
+Now flip between the three images. They respond very differently. The cycle diagram levels off in the high 20s: there just aren't many things in it, so extra pins keep landing on pieces it already has. The statistics sheet keeps gaining pieces all the way up to C4. **No single setting suits every image.**
+
+The paper checks this on real design files from the Crello dataset, where we know which layers the designer actually made. Going finer, our pieces cover the designer's objects better, but fewer pieces line up one-to-one with a designer layer (one designer layer is now split into several pieces). Neither direction is "better". They're different trade-offs, and which one you want depends on the edit.
+
+```{=html}
+<div class="lg-fig" id="fig-tradeoff"></div>
+<p class="lg-cap">Change relative to the coarsest preset C0, on 1,971 held-out Crello designs (paper, Table 5).</p>
+```
+
+So instead of hunting for one perfect setting, LEGO makes granularity a **knob for the user**, and then makes that knob behave predictably on every image.
+
+## The trick: predict, don't try
+
+The obvious way to honor "give me about 40 pieces" is to run all five presets, count, and keep the closest. It works, but you pay for five runs to keep one. On the infographics in our paper, a single preset takes anywhere from 1.1 to 6.6 seconds.
+
+LEGO instead **predicts** what each preset would do before running any of them, and it does so almost for free.
+
+Here's the observation that makes it possible. SAM always begins by running a large image encoder, which turns the picture into a grid of features: 64 × 64 cells, with 256 numbers in each cell. The part of SAM that answers each pin's question reads *only* from this grid. So the grid already holds whatever decides how busy each preset will turn out. We were computing it anyway; we just weren't asking it anything.
+
+```{=html}
+<div class="lg-fig column-body-outset" id="fig-predict"></div>
+```
+
+### The math, gently
+
+**Step 1: one fingerprint per image.** Average SAM's feature grid over all its cells:
+
+$$
+\phi(I) \;=\; \frac{1}{64 \times 64}\sum_{\text{cells }(x,\,y)} F(I)_{x,y} \;\in\; \mathbb{R}^{256}
+$$
+
+In words: 256 numbers that summarize "what kind of image is this, as far as SAM is concerned". That's the barcode in the animation.
+
+**Step 2: one linear layer.** Multiply the fingerprint by a weight matrix and add an offset:
+
+$$
+\hat{\mathbf z}(I) \;=\; W\,\phi(I) + \mathbf b, \qquad W \in \mathbb{R}^{30 \times 256}
+$$
+
+The 30 outputs are six predictions for each of the five presets: how many pieces it will give ($n_k$), how long it will take ($t_k$), and four sanity checks, namely how much of the image gets covered ($c_k$), how well piece edges sit on real edges ($b_k$), how little pieces overlap ($r_k$), and how stable SAM considers its masks ($s_k$). That's $30 \times 256 + 30 = 7{,}710$ numbers in total. It runs in 0.025 milliseconds on a single CPU core.
+
+**Step 3: learning $W$.** Offline, we ran all five presets on about 5,000 training infographics and wrote down what actually happened, $\mathbf z_i$. Then we pick the weights that best reproduce those notes:
+
+$$
+\min_{W,\,\mathbf b}\;\; \underbrace{\sum_{i} \big\lVert \mathbf z_i - W\phi(I_i) - \mathbf b \big\rVert^2}_{\text{match the training images}} \;+\; \underbrace{\alpha\,\lVert W \rVert^2}_{\text{keep weights small}}
+$$
+
+The second term is what makes this *ridge* regression. It gently pulls weights toward zero so the model can't memorize quirks of particular training images. We also tried a small neural network and gradient-boosted trees. Neither beat the plain linear model, so we kept the simple one.
+
+### Does a 256-number summary really know that much?
+
+It does, and *which* summary you use matters a lot. We score predictions with **skill**:
+
+$$
+\text{skill} \;=\; 1 - \frac{\text{error of the model}}{\text{error of always guessing the average}}
+$$
+
+A skill of 0 means you could have just guessed the average every time. A skill of 1 means perfect. Here is how SAM's fingerprint compares with other well-known ways of describing an image:
+
+```{=html}
+<div class="lg-fig" id="fig-skill"></div>
+<p class="lg-cap">Prediction skill on 549 held-out InfoVQA infographics (paper, Table 4). Same ridge head, different fingerprints.</p>
+```
+
+SAM's own features remove about 90% of the error in predicting piece counts. CLIP and DINOv2, both excellent general-purpose image features, manage less than half of that. It makes sense once you think about it: they've never seen SAM's pin grid or its decoder, so they can't know what the decoder is about to do. SAM's features are, quite literally, what the decoder reads next.
+
+## You choose, LEGO follows
+
+With a predicted table in hand, choosing becomes simple and completely transparent. There's no hidden "quality score". You say what you want, and LEGO picks the preset that fits.
+
+**Ask for a count.** "Give me about $B$ pieces." LEGO picks the preset whose predicted count is closest:
+
+$$
+k_B \;=\; \arg\min_{k}\; \big|\,\hat n_k - B\,\big|
+$$
+
+**Set a time budget.** "I'll wait at most $T$ seconds." Among the presets predicted to finish in time, LEGO takes the one that gives the most pieces, and falls back to the fastest preset if none fit:
+
+$$
+k_T \;=\; \underset{k\,:\; \hat t_k \,\le\, T}{\arg\max}\; \hat n_k
+$$
+
+And if you'd rather eyeball it, a coarse-to-fine slider overrides both. Try the two rules:
+
+```{=html}
+<div class="lg-fig column-body-outset" id="fig-control"></div>
+<p class="lg-cap">To keep things honest and simple, this widget uses the true counts and timings we measured by running all five presets on these images (on an A100). LEGO itself uses its predictions, which land close.</p>
+```
+
+Notice what happens at a target of 40. The healthy-lifestyle poster and the statistics sheet both get C1, but the sparse cycle diagram needs C4 to get anywhere close. One request, different answers per image. That's exactly what a single fixed setting can't do.
+
+## From masks to pieces you can edit
+
+Picking a preset gives us a pile of SAM masks. A few more steps turn that pile into a clean, editable file:
+
+1. **Tidy up.** A fixed filter drops masks that are slivers, huge background sheets, very long and thin, or mostly text, and removes near-duplicates.
+2. **Name them.** CLIP gives each piece one of nine names (icon, illustration, shape, chart and so on) so the layer panel isn't a list of "Picture 17". The names are for organizing, not a claim of understanding.
+3. **Handle text separately.** In parallel, an OCR model (EasyOCR) looks for text. Text gets special treatment because you want to *retype* it, not drag around a picture of it.
+4. **Export.** Each piece becomes a named, cut-out image in PowerPoint or SVG, layered over a background where the holes have been filled in.
+
+The text step is worth seeing up close:
+
+```{=html}
+<div class="lg-fig column-body-outset" id="fig-text"></div>
+```
+
+Two details make this work. First, LEGO only erases the **ink** of the letters, not the whole box around them, so a colored banner sitting behind the text survives. Second, **nothing is erased until you say so**. OCR does make mistakes: on this poster it confidently read the teal ring icon as the digit "0". Because you confirm which regions become text, the ring stays a picture. There's one more small safeguard: if erasing a text box would wipe out 70% or more of a piece underneath it, that piece is kept whole.
+
+Here's the whole pipeline on one slide, as it appears in the paper:
+
+::: {.column-body-outset}
+![From a flat infographic to editable components (paper, Figure 1).](assets/fig_overview.png){.lg-img}
+:::
+
+## Your turn
+
+This is the same output as the top of the post, now editable. Drag pieces around, recolor them, hide them from the layer list, or click a word and type. It's the same kind of file you'd get in PowerPoint, just in your browser.
+
+```{=html}
+<div class="lg-fig column-body-outset" id="fig-editor"></div>
+```
+
+A note on what you're touching. The pieces are cut-out images, not vector drawings. You can move, resize, recolor, reorder, swap and delete them, and the text you promoted is real text. But LEGO doesn't rebuild charts as data, recover original font files, or know what was hidden *behind* an object. Drag the runner away and you'll see the background was filled in with a best guess.
+
+## Does it actually work?
+
+The main test is simple: ask for a count, then measure how far off the result is. We average that miss (in masks) over five different targets on 549 held-out InfoVQA infographics. The **oracle** cheats. It runs all five presets on every image and picks the best one after seeing the answers, so it's the best anyone could possibly do with these five presets.
+
+```{=html}
+<div class="lg-fig" id="fig-results"></div>
+<p class="lg-cap">Average miss between requested and delivered mask count, lower is better (paper, Table 2). Crello is zero-shot: the controller was trained only on InfoVQA.</p>
+```
+
+A few things stand out:
+
+- The best single fixed setting misses by **61.6** masks on average. LEGO misses by **22.9**, only **2.1** behind the cheating oracle, and it makes the exact same choice as the oracle 83.6% of the time.
+- Using CLIP or DINOv2 features in place of SAM's (same idea, different fingerprint) lands around 29. SAM's features win, and they're the only option that costs nothing extra.
+- **It transfers.** Trained only on InfoVQA, LEGO goes straight to Crello, a different style of graphic design, with no retraining. The gains shrink, but it still beats every alternative that ignores the image.
+- **Why five presets?** Going from three presets to five cuts the miss from 29.4 to 22.9 masks. Going from five to seven only reaches 22.1, while adding another option to evaluate. Five is the sweet spot.
+- **The knob survives to the final file.** Raising the target raises the number of exported layers for nearly 90% of designs, from about 13 to about 32 layers on average.
+- **It's practical.** End to end, including export, a request takes 10 seconds (median) on one V100 GPU, and all 100 exported test files reopened with exactly the expected objects.
+
+### And with real people?
+
+We gave 15 people LEGO's PowerPoint output for two illustrations and six edits to make, from easy ("recolor this") to hard ("swap these two characters"). Everyone finished every task.
+
+```{=html}
+<div class="lg-fig" id="fig-study"></div>
+```
+
+In an earlier, smaller preference study, people preferred LEGO over LayerD (ICCV 2025), a recent layer-decomposition method, in 80% of judgments. To be fair to LayerD, the two aim at different things: LayerD splits a design into a couple of broad layers (2 on average), while LEGO goes for many small pieces (about 26). They win different metrics because they serve different edits, which is the whole point of this paper in miniature.
+
+::: {.column-body-outset}
+![Edits made directly on LEGO's exported pieces: recolored, retyped, dragged and resized, with no manual masking (paper supplement, Figure 19).](assets/fig_gallery.jpg){.lg-img}
+:::
+
+## What LEGO doesn't do
+
+- Pieces are **raster cut-outs**, not vectors. Recoloring works, but you won't get editable paths or the data behind a chart.
+- It only recovers what's **visible**. Anything hidden behind another object gets filled in, not recovered.
+- The count knob controls SAM's raw masks. The final layer count follows it closely, but not exactly.
+- Time budgets are **soft**. Predictions are averages, so a budget sometimes gets overshot (18% of the time on InfoVQA).
+- Making flat graphics editable can be misused, for example to quietly change numbers in someone else's chart. LEGO is meant for your own or properly licensed material.
+
+## The takeaway
+
+The idea I like most here is small and reusable. When a model has a handful of settings and you don't know which one suits a given input, you don't have to try them all. The model's own internal representation often already "knows" how each setting will behave, and a tiny linear layer can read it off. For LEGO, that turned "how many pieces?" from a guess into a knob anyone can turn.
+
+::: {.lg-cite}
+**LEGO: Learned Editable Graphic Outputs for Infographic Decomposition**<br>
+Abhay Bhandarkar, Raghav Kaushik Ravi, Ji Li, Vineeth N Balasubramanian<br>
+*WACV 2027, Applications Track*
+:::
+
+```{=html}
+<script src="assets/lego_data.js" defer></script>
+<script src="lego.js" defer></script>
+```

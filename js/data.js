@@ -7,6 +7,7 @@
  *             thumb: "images/papers/x.png" shows an image; otherwise `short` (or the venue) is shown as a label.
  *             award: shown in red, e.g. "Oral".  note: shown in brackets, e.g. "to appear".
  *             kind: coloured tag, one of conference / findings / journal / workshop / demo / book chapter / preprint.
+ * Add post:   write blog/<slug>/index.qmd, run `quarto render blog`, then add an entry to BLOG (newest first).
  * Strings may contain simple HTML like <strong> and <a href>.
  */
 
@@ -65,6 +66,18 @@ const NEWS = [
   }
 ];
 
+const BLOG = [
+  {
+    title: "Taking a finished infographic apart",
+    url: "blog/lego/index.html",
+    date: "Dec 2026",
+    read: "12 min read",
+    thumb: "blog/lego/assets/healthy.jpg",
+    tags: ["WACV 2027", "segmentation", "editable graphics"],
+    blurb: "A hands-on tour of LEGO: why the real question in decomposing an infographic is how many pieces you want, and how SAM's own embedding lets you predict the answer before cutting. With live demos you can drag, recolor and retype."
+  }
+];
+
 const SCHOLAR = "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hFilxmsAAAAJ&citation_for_view=hFilxmsAAAAJ:";
 
 const PAPERS = {
@@ -73,6 +86,7 @@ const PAPERS = {
       title: "LEGO: Learning Expert-Guided Orchestration for Infographic Decomposition",
       authors: ["Abhay Bhandarkar", "Raghav Kaushik", "Ji Li", "Vineeth N Balasubramanian"],
       venue: "WACV (Applications Track)", year: 2027, note: "to appear", kind: "conference", thumb: "images/papers/lego.jpg",
+      links: [{ label: "blog post", href: "blog/lego/index.html" }],
       blurb: "LEGO makes infographic decomposition granularity controllable: from the SAM embedding it predicts how five coarse-to-fine configurations will behave, picks one from a count target, runtime budget or slider, and exports editable SVG and PowerPoint components."
     },
     {
