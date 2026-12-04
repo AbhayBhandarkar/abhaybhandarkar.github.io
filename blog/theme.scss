@@ -25,7 +25,10 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 h2 { font-size: 1.45rem; margin-top: 3.2rem; padding-top: 0; border-bottom: none; letter-spacing: -0.01em; }
 h3 { font-size: 1.1rem; margin-top: 2.2rem; }
 h2, h3 { text-transform: lowercase; }
-h2.anchored::before { content: ""; display: block; width: 2.2rem; height: 3px; background: var(--accent); margin-bottom: 0.9rem; border-radius: 2px; }
+h2.anchored::before { content: ""; display: block; width: 2.6rem; height: 4px; background: var(--grad); margin-bottom: 0.9rem; border-radius: 2px; }
+:root { --grad: linear-gradient(90deg, #f26b38, #e0457b 35%, #2563eb 70%, #2a9d8f); }
+
+.read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--grad); z-index: 2000; }
 
 /* -------- site header (mirrors css/style.css on the main pages) -------- */
 .site-top-bar {
@@ -48,8 +51,13 @@ h2.anchored::before { content: ""; display: block; width: 2.2rem; height: 3px; b
 }
 
 /* ------------------------------ title block ----------------------------- */
-#title-block-header { margin-top: 1.5rem; margin-bottom: 2rem; }
-#title-block-header .title { font-size: 2.15rem; line-height: 1.2; letter-spacing: -0.02em; text-transform: none; }
+#title-block-header { margin-top: 1.5rem; margin-bottom: 2rem; padding-bottom: 1.6rem; position: relative; }
+#title-block-header::before {
+  content: "research, explained"; display: inline-block; margin-bottom: 0.9rem; padding: 0.2rem 0.7rem; border-radius: 999px;
+  font-family: "Space Mono", monospace; font-size: 0.72rem; color: #fff; background: var(--grad);
+}
+#title-block-header::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: var(--grad); opacity: 0.5; }
+#title-block-header .title { font-size: 1.95rem; line-height: 1.25; letter-spacing: -0.02em; text-transform: none; }
 #title-block-header .subtitle { font-family: "Source Serif 4", serif; font-style: italic; font-size: 1.2rem; color: #444; margin-top: 0.6rem; line-height: 1.5; }
 #title-block-header .quarto-categories { margin-top: 1rem; }
 #title-block-header .description { display: none; }
@@ -58,7 +66,10 @@ h2.anchored::before { content: ""; display: block; width: 2.2rem; height: 3px; b
 .quarto-title-meta-heading { text-transform: lowercase; letter-spacing: 0.02em; color: #999; }
 
 /* ---------------------------------- toc --------------------------------- */
-#TOC, #quarto-margin-sidebar { font-family: "Space Mono", monospace; font-size: 0.78rem; }
+#TOC, #quarto-margin-sidebar { font-family: "Space Mono", monospace; font-size: 0.7rem; }
+#TOC .nav-link { line-height: 1.35; padding-top: 0.2rem; padding-bottom: 0.2rem; }
+// keep the TOC clear of .lg-wide figures, which reach into the margin
+#quarto-margin-sidebar { margin-left: 3.2rem; }
 #toc-title { text-transform: lowercase; }
 
 /* --------------------------------- math --------------------------------- */

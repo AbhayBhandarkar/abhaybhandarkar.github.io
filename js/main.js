@@ -201,25 +201,28 @@
   /* ------------------------------ blog ------------------------------ */
   function renderBlog() {
     var list = document.getElementById("blog-list");
-    BLOG.forEach(function (b) {
-      var card = el("a", "blog-card");
+    BLOG.forEach(function (b, i) {
+      var card = el("a", "blog-card" + (i === 0 ? " blog-featured" : ""));
       card.href = b.url;
-      var wrap = el("div", "blog-thumb");
+      var wrap = el("div", "blog-cover");
       var img = el("img");
-      img.src = b.thumb;
+      img.src = b.cover;
       img.alt = "";
-      img.loading = "lazy";
+      img.loading = i === 0 ? "eager" : "lazy";
       wrap.appendChild(img);
       card.appendChild(wrap);
 
       var body = el("div", "blog-body");
-      body.appendChild(Object.assign(el("p", "blog-meta"), { textContent: b.date + (b.read ? " \u00b7 " + b.read : "") }));
-      body.appendChild(Object.assign(el("h3", "blog-title"), { textContent: b.title }));
-      body.appendChild(Object.assign(el("p", "blog-blurb"), { textContent: b.blurb }));
       var tags = el("p", "blog-tags");
-      (b.tags || []).forEach(function (t) { tags.appendChild(Object.assign(el("span", "blog-tag"), { textContent: t })); });
-      tags.appendChild(Object.assign(el("span", "blog-read"), { textContent: "read \u2192" }));
+      (b.tags || []).forEach(function (t, j) { tags.appendChild(Object.assign(el("span", "blog-tag tag-" + (j % 4)), { textContent: t })); });
       body.appendChild(tags);
+      body.appendChild(Object.assign(el("h3", "blog-title"), { textContent: b.title }));
+      if (b.subtitle) body.appendChild(Object.assign(el("p", "blog-subtitle"), { textContent: b.subtitle }));
+      body.appendChild(Object.assign(el("p", "blog-blurb"), { textContent: b.blurb }));
+      var foot = el("p", "blog-foot");
+      foot.appendChild(Object.assign(el("span", "blog-meta"), { textContent: b.date + (b.read ? " \u00b7 " + b.read : "") }));
+      foot.appendChild(Object.assign(el("span", "blog-read"), { textContent: "read the post \u2192" }));
+      body.appendChild(foot);
       card.appendChild(body);
       list.appendChild(card);
     });

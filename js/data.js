@@ -35,7 +35,7 @@ const NEWS = [
   {
     year: 2026,
     items: [
-      "<strong>LEGO</strong> accepted at <strong>WACV 2027</strong> (Applications Track).",
+      "<strong>LEGO</strong> accepted at <strong>WACV 2027</strong> (Applications Track). <a href=\"blog/lego/index.html\">Read the blog post</a>.",
       "Received the <strong>ACM IKDD CVPR 2026 Travel Grant</strong> (INR 200,000).",
       "<strong>Second Prize</strong> for my undergraduate thesis, <strong>ChitraKatha</strong>, at Ramaiah Institute of Technology.",
       "<strong>Helios</strong> nominated for the <strong>Best Student Paper Award</strong> at EvoStar Applications 2026.",
@@ -68,13 +68,14 @@ const NEWS = [
 
 const BLOG = [
   {
-    title: "Taking a finished infographic apart",
+    title: "LEGO: Learned Editable Graphic Outputs for Infographic Decomposition",
+    subtitle: "Taking a finished infographic apart, one piece at a time.",
     url: "blog/lego/index.html",
     date: "Dec 2026",
     read: "12 min read",
-    thumb: "blog/lego/assets/healthy.jpg",
-    tags: ["WACV 2027", "segmentation", "editable graphics"],
-    blurb: "A hands-on tour of LEGO: why the real question in decomposing an infographic is how many pieces you want, and how SAM's own embedding lets you predict the answer before cutting. With live demos you can drag, recolor and retype."
+    cover: "blog/lego/assets/cover.png",
+    tags: ["WACV 2027", "paper explainer", "interactive"],
+    blurb: "Why the real question in pulling an infographic apart is how many pieces you want, and how SAM's own embedding predicts the answer before cutting. Comes with live demos: drag, recolor and retype a real decomposed poster."
   }
 ];
 
@@ -83,7 +84,7 @@ const SCHOLAR = "https://scholar.google.com/citations?view_op=view_citation&hl=e
 const PAPERS = {
   main: [
     {
-      title: "LEGO: Learning Expert-Guided Orchestration for Infographic Decomposition",
+      title: "LEGO: Learned Editable Graphic Outputs for Infographic Decomposition",
       authors: ["Abhay Bhandarkar", "Raghav Kaushik", "Ji Li", "Vineeth N Balasubramanian"],
       venue: "WACV (Applications Track)", year: 2027, note: "to appear", kind: "conference", thumb: "images/papers/lego.jpg",
       links: [{ label: "blog post", href: "blog/lego/index.html" }],

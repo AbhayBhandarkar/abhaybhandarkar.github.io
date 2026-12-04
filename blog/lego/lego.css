@@ -293,3 +293,7 @@
 @media (prefers-reduced-motion: reduce) {
   .lg-fig *, .lg-fig *::before { transition: none !important; animation: none !important; }
 }
+
+/* wider than the text column; done by hand because Quarto's .column-* classes collapse the TOC */
+.lg-wide { margin-left: -2.2rem; margin-right: -2.2rem; }
+@media (max-width: 991px) { .lg-wide { margin-left: 0; margin-right: 0; } }

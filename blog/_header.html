@@ -1,4 +1,5 @@
 <div id="site-chrome">
+  <div class="read-progress" aria-hidden="true"></div>
   <header class="site-top-bar">
     <div class="name-block"><a href="../../index.html" class="name-link">Abhay Bhandarkar</a></div>
     <nav class="site-nav">
@@ -15,4 +16,13 @@
 <script>
   // Quarto places includes inside <main>; lift the site header above the page grid so it spans the full width.
   document.body.insertBefore(document.getElementById("site-chrome"), document.getElementById("quarto-content"));
+  (function () {
+    var bar = document.querySelector(".read-progress");
+    function upd() {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, scrollY / h) : 0) + ")";
+    }
+    addEventListener("scroll", upd, { passive: true });
+    addEventListener("resize", upd);
+  })();
 </script>

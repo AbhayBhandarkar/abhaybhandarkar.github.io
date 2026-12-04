@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-12-04">
 <meta name="description" content="How LEGO turns a flat infographic into editable pieces, and why the real question is how many pieces you want.">
 
-<title>Taking a finished infographic apart</title>
+<title>LEGO: Learned Editable Graphic Outputs for Infographic Decomposition</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -43,8 +43,13 @@ ul.task-list li input[type="checkbox"] {
 <link href="index_files/libs/quarto-html/quarto-syntax-highlighting-057226153f239678c128ee3469db98ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="index_files/libs/bootstrap/bootstrap-b1181cfd8d3641e68b756db460d9a538.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/bootstrap/bootstrap-6e230570d7602448855f7686f8e61bd6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <style>html{ scroll-behavior: smooth; }</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="LEGO: Learned Editable Graphic Outputs for Infographic Decomposition">
+<meta property="og:description" content="Taking a finished infographic apart, one piece at a time. A hands-on tour of our WACV 2027 paper.">
+<meta property="og:image" content="https://abhaybhandarkar.github.io/blog/lego/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
 
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -112,8 +117,9 @@ window.Quarto = {
   </ul>
 </nav>
 </div>
-<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content" tabindex="-1">
 <div id="site-chrome">
+  <div class="read-progress" aria-hidden="true"></div>
   <header class="site-top-bar">
     <div class="name-block"><a href="../../index.html" class="name-link">Abhay Bhandarkar</a></div>
     <nav class="site-nav">
@@ -130,12 +136,21 @@ window.Quarto = {
 <script>
   // Quarto places includes inside <main>; lift the site header above the page grid so it spans the full width.
   document.body.insertBefore(document.getElementById("site-chrome"), document.getElementById("quarto-content"));
+  (function () {
+    var bar = document.querySelector(".read-progress");
+    function upd() {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, scrollY / h) : 0) + ")";
+    }
+    addEventListener("scroll", upd, { passive: true });
+    addEventListener("resize", upd);
+  })();
 </script>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Taking a finished infographic apart</h1>
-<p class="subtitle lead">A friendly, hands-on tour of LEGO, our WACV 2027 paper on turning one flat image into pieces you can actually edit.</p>
+<h1 class="title">LEGO: Learned Editable Graphic Outputs for Infographic Decomposition</h1>
+<p class="subtitle lead">Taking a finished infographic apart, one piece at a time. A hands-on tour of our WACV 2027 paper.</p>
 </div>
 
 <div>
@@ -169,22 +184,22 @@ window.Quarto = {
 </header>
 
 
-<div class="lg-fig column-body-outset" id="fig-hero"></div>
-<p class="lg-cap">A real LEGO output on an AI-generated poster: a cleaned background, 10 picture pieces and 4 lines of real text. Press the button to pull it apart.</p>
-<p>Picture this. You ask an image model for a poster about healthy habits, and it hands you something lovely. Then you notice the title should say “Healthy Habits”, the apple would look better in green, and the water bottle is in the wrong spot.</p>
-<p>Here’s the catch: nothing in that image is an <em>object</em>. It’s one sheet of pixels, like a photo of a printed poster. You can regenerate it and hope (and watch the fonts, the numbers and the layout quietly change along with the one thing you asked for), or you can open an image editor and start lassoing.</p>
-<p><strong>LEGO</strong> is our attempt at a third option. It takes the finished picture and pulls it apart into pieces you can click, drag, recolor and retype in PowerPoint or any SVG editor, without generating anything new. The poster above is a real LEGO output.</p>
-<p>This post walks through how it works, with real outputs you can poke at along the way. It’s joint work with Raghav Kaushik Ravi, Ji Li and Vineeth N Balasubramanian at Microsoft Research India.</p>
-<section id="the-real-question-how-many-pieces" class="level2 page-columns page-full">
+<p>Ever scrolled through a slide deck someone shared as a PDF, or a nice infographic on the web, and thought <em>I’d love to reuse that icon</em> or <em>that chart would be perfect for my talk</em>? Or opened a poster you made yourself, only to find you’d saved it as a PNG, and wished you could make one shape a different color or fix a typo in the title?</p>
+<p>You can’t, not easily. A flat image has no objects in it. The icon, the title and the little arrow are all just pixels fused into one sheet, like a photo of a printed page. So you either rebuild the whole thing from scratch, or lasso pieces out by hand in an image editor. If an AI made the image, you can regenerate it, but ask for a green apple and you’ll often get new fonts, shuffled numbers and a slightly different layout along with it.</p>
+<p><strong>LEGO</strong> takes a different route. It takes the finished picture and pulls it apart into pieces you can click, drag, recolor and retype in PowerPoint or any SVG editor, without generating anything new. Here’s a real LEGO output on an AI-generated poster:</p>
+<div class="lg-fig lg-wide" id="fig-hero"></div>
+<p class="lg-cap">One flat image in; a cleaned background, 10 picture pieces and 4 lines of real text out. Press the button to pull it apart.</p>
+<p>This post walks through how it works, with real outputs you can play with along the way. It’s joint work with Raghav Kaushik Ravi, who interned with me at Microsoft Research India, and my managers Ji Li (Microsoft) and Vineeth N Balasubramanian (Microsoft Research India).</p>
+<section id="the-real-question-how-many-pieces" class="level2">
 <h2 class="anchored" data-anchor-id="the-real-question-how-many-pieces">The real question: how many pieces?</h2>
-<p>You might expect the hard part to be <em>finding</em> objects. It isn’t, really. Models like SAM (<a href="https://segment-anything.com/">Segment Anything</a>) are already remarkably good at outlining things in images. The hard part is a question with no single right answer: <strong>how finely should we cut?</strong></p>
+<p>You might expect the hard part to be <em>finding</em> objects. It isn’t, really. Models like SAM (<a href="https://segment-anything.com/">Segment Anything</a>) are already very good at outlining things in images. The hard part is a question with no single right answer: <strong>how finely should we cut?</strong></p>
 <p>Think about an actual LEGO car. If you want to repaint it, you want the whole car as one piece. If you want to swap the wheels, you want the wheels separate. If you’re rebuilding it into a spaceship, you want every single brick. Same car, three right answers, and the right one depends on what you’re about to do.</p>
-<p>Infographics work the same way. Cut too coarsely and the runner, his shadow and the circle behind him come out as one blob, so you can’t move him on his own. Cut too finely and his shirt, shorts and each shoe become separate pieces, so moving “the runner” means grabbing eight things.</p>
-<section id="how-sam-decides-where-to-look" class="level3 page-columns page-full">
+<p>Infographics work the same way. Take the poster above. Cut it too coarsely and the runner in the middle, the shadow under his feet and the circle behind him all come out as one blob, so you can’t move the runner on his own. Cut it too finely and his shirt, shorts and each shoe become separate pieces, so moving “the runner” means grabbing eight things.</p>
+<section id="how-sam-decides-where-to-look" class="level3">
 <h3 class="anchored" data-anchor-id="how-sam-decides-where-to-look">How SAM decides where to look</h3>
 <p>SAM has an automatic mode that works a bit like dropping pins on a map. It lays a regular grid of points over the image, and for every pin it asks: <em>what object is this pin sitting on?</em> Each answer is a mask. Masks that are near-copies of each other get thrown away, and whatever survives is the set of pieces.</p>
 <p>The only knob LEGO touches is <strong>how many pins</strong>. We use five presets, C0 to C4, going from an 8 × 8 grid up to 40 × 40, and keep every other setting fixed. Drag the slider and watch the pins turn into pieces:</p>
-<div class="lg-fig column-body-outset" id="fig-granularity"></div>
+<div class="lg-fig lg-wide" id="fig-granularity"></div>
 <p class="lg-cap">Real SAM (ViT-H) masks at each preset. Filled pins produced a piece that survived; hollow ones landed on something already found. Hover a piece to highlight it.</p>
 <p>With few pins, small things get missed simply because no pin landed on them. With many pins, big objects start to shatter into parts, and everything gets slower because each pin is one more question for SAM.</p>
 <p>Now flip between the three images. They respond very differently. The cycle diagram levels off in the high 20s: there just aren’t many things in it, so extra pins keep landing on pieces it already has. The statistics sheet keeps gaining pieces all the way up to C4. <strong>No single setting suits every image.</strong></p>
@@ -194,12 +209,12 @@ window.Quarto = {
 <p>So instead of hunting for one perfect setting, LEGO makes granularity a <strong>knob for the user</strong>, and then makes that knob behave predictably on every image.</p>
 </section>
 </section>
-<section id="the-trick-predict-dont-try" class="level2 page-columns page-full">
+<section id="the-trick-predict-dont-try" class="level2">
 <h2 class="anchored" data-anchor-id="the-trick-predict-dont-try">The trick: predict, don’t try</h2>
-<p>The obvious way to honor “give me about 40 pieces” is to run all five presets, count, and keep the closest. It works, but you pay for five runs to keep one. On the infographics in our paper, a single preset takes anywhere from 1.1 to 6.6 seconds.</p>
+<p>The obvious way to honor “give me about 40 pieces” is to run all five presets, count, and keep the closest. It works, but you pay for five runs to keep one. On the infographics in our paper, a single preset takes 1.1 to 6.6 seconds on average, depending on how many pins it uses.</p>
 <p>LEGO instead <strong>predicts</strong> what each preset would do before running any of them, and it does so almost for free.</p>
 <p>Here’s the observation that makes it possible. SAM always begins by running a large image encoder, which turns the picture into a grid of features: 64 × 64 cells, with 256 numbers in each cell. The part of SAM that answers each pin’s question reads <em>only</em> from this grid. So the grid already holds whatever decides how busy each preset will turn out. We were computing it anyway; we just weren’t asking it anything.</p>
-<div class="lg-fig column-body-outset" id="fig-predict"></div>
+<div class="lg-fig lg-wide" id="fig-predict"></div>
 <section id="the-math-gently" class="level3">
 <h3 class="anchored" data-anchor-id="the-math-gently">The math, gently</h3>
 <p><strong>Step 1: one fingerprint per image.</strong> Average SAM’s feature grid over all its cells:</p>
@@ -227,10 +242,10 @@ window.Quarto = {
 <p>A skill of 0 means you could have just guessed the average every time. A skill of 1 means perfect. Here is how SAM’s fingerprint compares with other well-known ways of describing an image:</p>
 <div class="lg-fig" id="fig-skill"></div>
 <p class="lg-cap">Prediction skill on 549 held-out InfoVQA infographics (paper, Table 4). Same ridge head, different fingerprints.</p>
-<p>SAM’s own features remove about 90% of the error in predicting piece counts. CLIP and DINOv2, both excellent general-purpose image features, manage less than half of that. It makes sense once you think about it: they’ve never seen SAM’s pin grid or its decoder, so they can’t know what the decoder is about to do. SAM’s features are, quite literally, what the decoder reads next.</p>
+<p>SAM’s own features remove about 90% of the error in predicting piece counts. CLIP and DINOv2, both excellent general-purpose image features, manage less than half of that. That makes sense: they’ve never seen SAM’s pin grid or its decoder, so they can’t know what the decoder is about to do. SAM’s features are exactly what the decoder reads next.</p>
 </section>
 </section>
-<section id="you-choose-lego-follows" class="level2 page-columns page-full">
+<section id="you-choose-lego-follows" class="level2">
 <h2 class="anchored" data-anchor-id="you-choose-lego-follows">You choose, LEGO follows</h2>
 <p>With a predicted table in hand, choosing becomes simple and completely transparent. There’s no hidden “quality score”. You say what you want, and LEGO picks the preset that fits.</p>
 <p><strong>Ask for a count.</strong> “Give me about <span class="math inline">B</span> pieces.” LEGO picks the preset whose predicted count is closest:</p>
@@ -242,11 +257,11 @@ k_B \;=\; \arg\min_{k}\; \big|\,\hat n_k - B\,\big|
 k_T \;=\; \underset{k\,:\; \hat t_k \,\le\, T}{\arg\max}\; \hat n_k
 </span></p>
 <p>And if you’d rather eyeball it, a coarse-to-fine slider overrides both. Try the two rules:</p>
-<div class="lg-fig column-body-outset" id="fig-control"></div>
+<div class="lg-fig lg-wide" id="fig-control"></div>
 <p class="lg-cap">To keep things honest and simple, this widget uses the true counts and timings we measured by running all five presets on these images (on an A100). LEGO itself uses its predictions, which land close.</p>
 <p>Notice what happens at a target of 40. The healthy-lifestyle poster and the statistics sheet both get C1, but the sparse cycle diagram needs C4 to get anywhere close. One request, different answers per image. That’s exactly what a single fixed setting can’t do.</p>
 </section>
-<section id="from-masks-to-pieces-you-can-edit" class="level2 page-columns page-full">
+<section id="from-masks-to-pieces-you-can-edit" class="level2">
 <h2 class="anchored" data-anchor-id="from-masks-to-pieces-you-can-edit">From masks to pieces you can edit</h2>
 <p>Picking a preset gives us a pile of SAM masks. A few more steps turn that pile into a clean, editable file:</p>
 <ol type="1">
@@ -256,25 +271,25 @@ k_T \;=\; \underset{k\,:\; \hat t_k \,\le\, T}{\arg\max}\; \hat n_k
 <li><strong>Export.</strong> Each piece becomes a named, cut-out image in PowerPoint or SVG, layered over a background where the holes have been filled in.</li>
 </ol>
 <p>The text step is worth seeing up close:</p>
-<div class="lg-fig column-body-outset" id="fig-text"></div>
-<p>Two details make this work. First, LEGO only erases the <strong>ink</strong> of the letters, not the whole box around them, so a colored banner sitting behind the text survives. Second, <strong>nothing is erased until you say so</strong>. OCR does make mistakes: on this poster it confidently read the teal ring icon as the digit “0”. Because you confirm which regions become text, the ring stays a picture. There’s one more small safeguard: if erasing a text box would wipe out 70% or more of a piece underneath it, that piece is kept whole.</p>
+<div class="lg-fig lg-wide" id="fig-text"></div>
+<p>Two details make this work. First, LEGO only erases the <strong>ink</strong> of the letters, not the whole box around them, so a colored banner sitting behind the text survives. Second, <strong>nothing is erased until you say so</strong>. OCR does make mistakes: on this poster it read the teal ring icon as the digit “0”, with full confidence. Because you confirm which regions become text, the ring stays a picture. There’s one more small safeguard: if erasing a text box would wipe out 70% or more of a piece underneath it, that piece is kept whole.</p>
 <p>Here’s the whole pipeline on one slide, as it appears in the paper:</p>
-<div class="page-columns page-full">
-<div class="quarto-figure quarto-figure-center page-columns page-full">
-<figure class="figure page-columns page-full">
-<p class="page-columns page-full"><img src="assets/fig_overview.png" class="lg-img img-fluid figure-img column-body-outset"></p>
+<div class="lg-wide">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/fig_overview.png" class="lg-img img-fluid figure-img"></p>
 <figcaption>From a flat infographic to editable components (paper, Figure 1).</figcaption>
 </figure>
 </div>
 </div>
 </section>
-<section id="your-turn" class="level2 page-columns page-full">
+<section id="your-turn" class="level2">
 <h2 class="anchored" data-anchor-id="your-turn">Your turn</h2>
 <p>This is the same output as the top of the post, now editable. Drag pieces around, recolor them, hide them from the layer list, or click a word and type. It’s the same kind of file you’d get in PowerPoint, just in your browser.</p>
-<div class="lg-fig column-body-outset" id="fig-editor"></div>
+<div class="lg-fig lg-wide" id="fig-editor"></div>
 <p>A note on what you’re touching. The pieces are cut-out images, not vector drawings. You can move, resize, recolor, reorder, swap and delete them, and the text you promoted is real text. But LEGO doesn’t rebuild charts as data, recover original font files, or know what was hidden <em>behind</em> an object. Drag the runner away and you’ll see the background was filled in with a best guess.</p>
 </section>
-<section id="does-it-actually-work" class="level2 page-columns page-full">
+<section id="does-it-actually-work" class="level2">
 <h2 class="anchored" data-anchor-id="does-it-actually-work">Does it actually work?</h2>
 <p>The main test is simple: ask for a count, then measure how far off the result is. We average that miss (in masks) over five different targets on 549 held-out InfoVQA infographics. The <strong>oracle</strong> cheats. It runs all five presets on every image and picks the best one after seeing the answers, so it’s the best anyone could possibly do with these five presets.</p>
 <div class="lg-fig" id="fig-results"></div>
@@ -288,15 +303,15 @@ k_T \;=\; \underset{k\,:\; \hat t_k \,\le\, T}{\arg\max}\; \hat n_k
 <li><strong>The knob survives to the final file.</strong> Raising the target raises the number of exported layers for nearly 90% of designs, from about 13 to about 32 layers on average.</li>
 <li><strong>It’s practical.</strong> End to end, including export, a request takes 10 seconds (median) on one V100 GPU, and all 100 exported test files reopened with exactly the expected objects.</li>
 </ul>
-<section id="and-with-real-people" class="level3 page-columns page-full">
+<section id="and-with-real-people" class="level3">
 <h3 class="anchored" data-anchor-id="and-with-real-people">And with real people?</h3>
 <p>We gave 15 people LEGO’s PowerPoint output for two illustrations and six edits to make, from easy (“recolor this”) to hard (“swap these two characters”). Everyone finished every task.</p>
 <div class="lg-fig" id="fig-study"></div>
-<p>In an earlier, smaller preference study, people preferred LEGO over LayerD (ICCV 2025), a recent layer-decomposition method, in 80% of judgments. To be fair to LayerD, the two aim at different things: LayerD splits a design into a couple of broad layers (2 on average), while LEGO goes for many small pieces (about 26). They win different metrics because they serve different edits, which is the whole point of this paper in miniature.</p>
-<div class="page-columns page-full">
-<div class="quarto-figure quarto-figure-center page-columns page-full">
-<figure class="figure page-columns page-full">
-<p class="page-columns page-full"><img src="assets/fig_gallery.jpg" class="lg-img img-fluid figure-img column-body-outset"></p>
+<p>In an earlier, smaller preference study, people preferred LEGO over LayerD (ICCV 2025), a recent layer-decomposition method, in 80% of judgments. To be fair to LayerD, the two aim at different things: LayerD splits a design into a couple of broad layers (2 on average), while LEGO goes for many small pieces (about 26). They win different metrics because they serve different edits, which is the main point of this paper all over again.</p>
+<div class="lg-wide">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/fig_gallery.jpg" class="lg-img img-fluid figure-img"></p>
 <figcaption>Edits made directly on LEGO’s exported pieces: recolored, retyped, dragged and resized, with no manual masking (paper supplement, Figure 19).</figcaption>
 </figure>
 </div>
@@ -315,7 +330,7 @@ k_T \;=\; \underset{k\,:\; \hat t_k \,\le\, T}{\arg\max}\; \hat n_k
 </section>
 <section id="the-takeaway" class="level2">
 <h2 class="anchored" data-anchor-id="the-takeaway">The takeaway</h2>
-<p>The idea I like most here is small and reusable. When a model has a handful of settings and you don’t know which one suits a given input, you don’t have to try them all. The model’s own internal representation often already “knows” how each setting will behave, and a tiny linear layer can read it off. For LEGO, that turned “how many pieces?” from a guess into a knob anyone can turn.</p>
+<p>The idea I like most here is a small one, and it travels well beyond infographics. When a model has a handful of settings and you don’t know which one suits a given input, you don’t have to try them all. The model’s own internal representation often already “knows” how each setting will behave, and a tiny linear layer can read it off. For LEGO, that turned “how many pieces?” from a guess into a knob anyone can turn.</p>
 <div class="lg-cite">
 <p><strong>LEGO: Learned Editable Graphic Outputs for Infographic Decomposition</strong><br> Abhay Bhandarkar, Raghav Kaushik Ravi, Ji Li, Vineeth N Balasubramanian<br> <em>WACV 2027, Applications Track</em></p>
 </div>
