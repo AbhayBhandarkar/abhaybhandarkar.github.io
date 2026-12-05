@@ -195,14 +195,6 @@ const PAPERS = {
       blurb: "Favicon metadata as an extra signal for URL-BERT phishing detection."
     },
     {
-      title: "SIMHA: Sustainable Integrated Microbial and Hydrogen Fuel Cell Architecture for BAS",
-      url: "https://ieeexplore.ieee.org/abstract/document/11170862/",
-      authors: ["SA Kumar", "Abhay Bhandarkar", "Nagaraju Kottam"],
-      venue: "IEEE SPACE", year: 2025, kind: "conference",
-      links: [{ label: "ieee", href: "https://ieeexplore.ieee.org/abstract/document/11170862/" }],
-      blurb: "A sustainable energy architecture integrating microbial and hydrogen fuel cells."
-    },
-    {
       title: "CROSS-Sched: A Crossover-Aware ML Scheduler and its Benchmarking on Heterogeneous Systems",
       url: SCHOLAR + "5nxA0vEk-isC",
       authors: ["Abhay Bhandarkar", "M. Mallegowda"],
