@@ -85,12 +85,6 @@ html { scroll-behavior: smooth; }
   align-items: center;
   padding: 1.5rem 0 0.5rem;
 }
-.hero-status {
-  display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 1rem;
-  padding: 0.25rem 0.75rem; border: 1px solid var(--border); border-radius: 999px;
-  font-size: 0.74rem; color: var(--text-secondary);
-}
-.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.18); }
 .brand-name { margin: 0 0 0.9rem; font-size: 2.6rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; min-height: 2.9rem; }
 .typing-cursor { display: inline-block; margin-left: 2px; color: var(--blue); font-weight: 400; transform: translateY(-0.05em); }
 .typing-cursor-blink { animation: typing-blink 1s steps(2, start) infinite; }

@@ -26,20 +26,7 @@
   function byId(id) { return document.getElementById(id); }
 
   /* ------------------------------- home ------------------------------- */
-  function currentRole() {
-    for (var i = 0; i < EXPERIENCE.length; i++) {
-      if (/present/i.test(EXPERIENCE[i].dates)) return EXPERIENCE[i];
-    }
-    return null;
-  }
-
   function renderHero() {
-    var now = currentRole();
-    if (now) {
-      var status = byId("hero-status");
-      status.appendChild(el("span", "status-dot"));
-      status.appendChild(document.createTextNode(now.role + ", " + now.org));
-    }
     var topics = byId("hero-topics");
     (SITE.topics || []).forEach(function (t, i) { topics.appendChild(txt("span", "topic topic-" + (i % 3), t)); });
 
