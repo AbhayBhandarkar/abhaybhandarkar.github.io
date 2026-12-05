@@ -254,10 +254,10 @@ const PAPERS = {
 };
 
 const EXPERIENCE = [
-  { role: "Research Intern", org: "Microsoft Research India", short: "MSR India", mark: "MSR", kind: "research", dates: "Jan 2026 - present",
+  { role: "Research Intern", org: "Microsoft Research India", short: "MSR India", logo: "images/logos/microsoft.svg", kind: "research", dates: "Jan 2026 - present",
     links: [{ label: "LEGO blog post", href: "blog/lego/index.html" }],
     text: "With Vineeth N Balasubramanian and Ji Li. Led LEGO (WACV 2027) and the Pixels to Layers decomposition pipeline (CVPR 2026 AI4CC Oral + Demo); working on training-free verification for compositional generalization in image-text models and on evidence-grounded knowledge graphs for lecture slides." },
-  { role: "ACM Summer Uplink Intern", org: "ACM India IKDD", short: "ACM Uplink", mark: "ACM", kind: "research", dates: "Jul 2025 - Dec 2025",
+  { role: "ACM Summer Uplink Intern", org: "ACM India IKDD", short: "ACM Uplink", logo: "images/logos/ikdd.png", kind: "research", dates: "Jul 2025 - Dec 2025",
     text: "One of 16 interns selected from 600+ applicants; Business Guest at Microsoft Research India. Research on diffusion-generated visual content and image decomposition that formed the foundation of Pixels to Layers." },
   { role: "Samsung PRISM Elite Intern", org: "Samsung Research Institute Bengaluru", short: "Samsung PRISM", logo: "images/logos/samsung.png", kind: "industry", dates: "Sep 2025 - Apr 2026",
     text: "Distributed LoRA for parameter-efficient fine-tuning of large-scale models." },
@@ -265,7 +265,7 @@ const EXPERIENCE = [
     text: "YOLOv8 detection of Lumpy Skin Disease in cattle (96% accuracy) and oriented-bounding-box grain-quality analysis." },
   { role: "Machine Learning Intern", org: "Crisant Technologies", short: "Crisant", logo: "images/logos/crisant.png", kind: "industry", dates: "2023 - 2024",
     text: "Fine-tuned mT5 for English-to-Kannada transliteration for a Karnataka Government project." },
-  { role: "Research Intern", org: "ISRO LEOS", short: "ISRO LEOS", mark: "ISRO", kind: "research", dates: "Mar 2023 - Aug 2023",
+  { role: "Research Intern", org: "ISRO LEOS", short: "ISRO LEOS", logo: "images/logos/isro.svg", kind: "research", dates: "Mar 2023 - Aug 2023",
     text: "LiDAR-based boundary estimation for spacecraft docking, including relative roll, pitch and yaw estimation." }
 ];
 
