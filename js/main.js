@@ -33,6 +33,20 @@
     var bio = byId("bio-text");
     SITE.bio.forEach(function (p) { bio.appendChild(el("p", null, p)); });
 
+    var mentors = byId("hero-mentors");
+    if (SITE.mentors && SITE.mentors.length) {
+      mentors.appendChild(txt("span", "mentors-label", "mentors I'm grateful for"));
+      var names = el("span", "mentors-names");
+      SITE.mentors.forEach(function (m, i) {
+        if (i) names.appendChild(document.createTextNode(i === SITE.mentors.length - 1 ? " and " : ", "));
+        names.appendChild(m.href ? link(m.href, m.name) : txt("span", null, m.name));
+        if (m.note) names.appendChild(txt("span", "mentor-note", " (" + m.note + ")"));
+      });
+      mentors.appendChild(names);
+    } else {
+      mentors.remove();
+    }
+
     var row = byId("contact-row");
     SITE.contact.forEach(function (c) { row.appendChild(link(c.href, c.label, "contact-link" + (c.label === "cv" ? " contact-cv" : ""))); });
 
@@ -80,6 +94,30 @@
     body.appendChild(txt("span", "latest-read", "read the post \u2192"));
     card.appendChild(body);
     box.appendChild(card);
+
+    var older = BLOG.slice(1, typeof BLOG_ON_HOME === "number" ? BLOG_ON_HOME : 3);
+    if (older.length) {
+      var ul = el("ul", "post-rows");
+      older.forEach(function (p) {
+        var li = el("li");
+        var a = el("a", "post-row");
+        a.href = p.url;
+        a.appendChild(txt("span", "post-row-date", p.date));
+        a.appendChild(txt("span", "post-row-title", p.title));
+        if (p.tags && p.tags.length) a.appendChild(txt("span", "post-row-tag", p.tags[0]));
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+    if (BLOG.length > 1) {
+      var more = el("p", "section-more");
+      var link = el("a");
+      link.href = "blog.html";
+      link.textContent = "all " + BLOG.length + " posts \u2192";
+      more.appendChild(link);
+      box.appendChild(more);
+    }
   }
 
   /* ------------------------------- news ------------------------------- */

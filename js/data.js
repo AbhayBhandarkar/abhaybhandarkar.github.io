@@ -17,7 +17,7 @@ const SITE = {
   name: "Abhay Bhandarkar",
   photo: "images/Abhay.jpeg",
   bio: [
-    'I am currently a Research Intern at <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-india/">Microsoft Research India</a>, working with <a href="https://people.iith.ac.in/vineethnb/index.html">Vineeth N Balasubramanian</a> and Ji Li on visual decomposition, grounded verification and generative models.',
+    'I am currently a Research Intern at <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-india/">Microsoft Research India</a>, working with <a href="https://people.iith.ac.in/vineethnb/index.html">Vineeth N Balasubramanian</a> and <a href="https://sites.google.com/view/ji-li-homepage/">Ji Li</a> on visual decomposition, grounded verification and generative models.',
     'Previously, I was an ACM Summer Uplink Intern under Vineeth and a Samsung PRISM Elite Intern working on distributed LoRA.',
     'I am a final-year Computer Science undergraduate at <a href="https://www.msrit.edu/">Ramaiah Institute of Technology</a>, Bangalore, and I am looking for PhD opportunities in machine learning and computer vision.'
   ],
@@ -29,7 +29,13 @@ const SITE = {
     { label: "github", href: "https://github.com/AbhayBhandarkar" }
   ],
   researchBlurb: "My research bridges perception and generation: multimodal AI, computer vision and generative modeling, with a focus on visual reasoning and representation learning for content creation.",
-  topics: ["multimodal AI", "computer vision", "generative modeling"]
+  topics: ["multimodal AI", "computer vision", "generative modeling"],
+  mentors: [
+    { name: "Vineeth N Balasubramanian", href: "https://people.iith.ac.in/vineethnb/index.html", note: "Microsoft Research India" },
+    { name: "Ji Li", href: "https://sites.google.com/view/ji-li-homepage/", note: "Microsoft PowerPoint" },
+    { name: "Jamuna S Murthy", href: "https://jamunasmurthy.github.io/", note: "undergraduate thesis advisor" },
+    { name: "Vishwachetan D" }
+  ]
 };
 
 const NEWS_RECENT = 6;
@@ -68,6 +74,9 @@ const NEWS = [
     ]
   }
 ];
+
+// Home page shows the newest post as a card and the next ones as rows, up to this many in total.
+const BLOG_ON_HOME = 3;
 
 const BLOG = [
   {
