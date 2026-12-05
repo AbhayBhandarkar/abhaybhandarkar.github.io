@@ -31,19 +31,28 @@
     </header>
 
     <main class="home" id="top">
-      <section class="bio-section">
-        <div class="bio-text" id="bio-text">
-          <h1 class="brand-name"><span id="typed" aria-hidden="true"></span><span class="typing-cursor" id="cursor" aria-hidden="true">|</span></h1>
+      <section class="hero">
+        <div class="hero-text">
+          <p class="hero-status" id="hero-status"></p>
+          <h1 class="brand-name" id="brand-name"><span id="typed" aria-hidden="true"></span><span class="typing-cursor" id="cursor" aria-hidden="true">|</span></h1>
+          <p class="hero-topics" id="hero-topics"></p>
+          <div class="hero-bio" id="bio-text"></div>
+          <p class="contact-row" id="contact-row"></p>
         </div>
         <div class="bio-portrait">
-          <a href="#"><img id="portrait" src="" alt="profile photo" /></a>
+          <a href="#" class="portrait-ring"><img id="portrait" src="" alt="profile photo" /></a>
         </div>
+      </section>
+
+      <section class="section" id="latest-post-section">
+        <h2 class="section-heading">from the blog</h2>
+        <div id="latest-post"></div>
       </section>
 
       <section class="section" id="news">
         <h2 class="section-heading">recent news</h2>
-        <ul class="plain-list recent-news" id="recent-news"></ul>
-        <p class="section-blurb">Please visit <a href="news.html">this link for the complete news archive</a>.</p>
+        <ul class="news-compact" id="recent-news"></ul>
+        <p class="section-more"><a href="news.html">full news archive &rarr;</a></p>
       </section>
 
       <section class="section" id="research">

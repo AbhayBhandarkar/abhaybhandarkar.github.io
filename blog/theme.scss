@@ -38,8 +38,10 @@ h2.anchored::before { content: ""; display: block; width: 2.6rem; height: 4px; b
 }
 .site-top-bar .name-link { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
 .site-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
-.site-nav a { color: var(--ink); font-size: 1rem; }
-.site-nav a:hover, .site-nav a.active { color: var(--accent); text-decoration: none; }
+.site-nav a { position: relative; color: var(--ink); font-size: 1rem; }
+.site-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
+.site-nav a:hover, .site-nav a.active { color: var(--ink); text-decoration: none; }
+.site-nav a:hover::after, .site-nav a.active::after { transform: scaleX(1); }
 .back-to-blog {
   display: block; max-width: 1040px; margin: 1.1rem auto 0; padding: 0 2.25rem; box-sizing: border-box;
   font-family: "Space Mono", monospace; font-size: 0.8rem; color: var(--muted);

@@ -1,13 +1,15 @@
 /*
  * ALL SITE CONTENT LIVES HERE. Edit this file only; the page re-renders from it.
  *
- * Log news:   add an item to the right year in NEWS (newest first). An item is a string, or
- *             { date: "Mon YYYY", text: "..." } to show the month on the home page's recent news.
+ * Log news:   add an item to the right year in NEWS (newest first): { type, text } or { type, date: "Mon YYYY", text }.
+ *             type is one of paper / award / role / grant (sets the coloured tag and the filters on news.html).
  * Add paper:  add an object to PAPERS.main or PAPERS.course.
  *             thumb: "images/papers/x.png" shows an image; otherwise `short` (or the venue) is shown as a label.
  *             award: shown in red, e.g. "Oral".  note: shown in brackets, e.g. "to appear".
  *             kind: coloured tag, one of conference / findings / journal / workshop / demo / book chapter / preprint.
  * Add post:   write blog/<slug>/index.qmd, run `quarto render blog`, then add an entry to BLOG (newest first).
+ * Experience: dates are "Mon YYYY - Mon YYYY" (or "YYYY", or "present"); they also drive the timeline bar.
+ *             logo: image path, or leave it out to show the `mark` initials. kind: research / industry.
  * Strings may contain simple HTML like <strong> and <a href>.
  */
 
@@ -26,42 +28,43 @@ const SITE = {
     { label: "scholar", href: "https://scholar.google.com/citations?user=hFilxmsAAAAJ&hl=en" },
     { label: "github", href: "https://github.com/AbhayBhandarkar" }
   ],
-  researchBlurb: "My research bridges perception and generation: multimodal AI, computer vision and generative modeling, with a focus on visual reasoning and representation learning for content creation."
+  researchBlurb: "My research bridges perception and generation: multimodal AI, computer vision and generative modeling, with a focus on visual reasoning and representation learning for content creation.",
+  topics: ["multimodal AI", "computer vision", "generative modeling"]
 };
 
-const NEWS_RECENT = 9;
+const NEWS_RECENT = 6;
 
 const NEWS = [
   {
     year: 2026,
     items: [
-      "<strong>LEGO</strong> accepted at <strong>WACV 2027</strong> (Applications Track). <a href=\"blog/lego/index.html\">Read the blog post</a>.",
-      "Received the <strong>ACM IKDD CVPR 2026 Travel Grant</strong> (INR 200,000).",
-      "<strong>Second Prize</strong> for my undergraduate thesis, <strong>ChitraKatha</strong>, at Ramaiah Institute of Technology.",
-      "<strong>Helios</strong> nominated for the <strong>Best Student Paper Award</strong> at EvoStar Applications 2026.",
-      { date: "Jan 2026", text: "Joined <strong>Microsoft Research India</strong> as a Research Intern with Vineeth N Balasubramanian." },
-      "Recognized as one of the <strong>EvoStar Outstanding Students of 2026</strong>.",
-      "<strong>Pixels to Layers</strong> accepted as an <strong>Oral</strong> at the AI4CC Workshop, CVPR 2026, and to the CVPR 2026 Demos track.",
-      "<strong>CAMMEL-ViT Net</strong> received an <strong>Oral Accept</strong> at MIUA 2026.",
-      "<strong>VOUCH</strong> accepted to <strong>Findings of AACL-IJCNLP 2026</strong>.",
-      "Journal paper <strong>PI-TFN</strong> published in <strong>Engineering Science and Technology, an International Journal</strong> (Elsevier, Q1).",
-      "Journal paper <strong>The Anatomy of a Resilient Phishing Detector</strong> published in <strong>Frontiers in Computer Science</strong> (Q2)."
+      { type: "paper", text: "<strong>LEGO</strong> accepted at <strong>WACV 2027</strong> (Applications Track). <a href=\"blog/lego/index.html\">Read the blog post</a>." },
+      { type: "grant", text: "Received the <strong>ACM IKDD CVPR 2026 Travel Grant</strong> (INR 200,000)." },
+      { type: "award", text: "<strong>Second Prize</strong> for my undergraduate thesis, <strong>ChitraKatha</strong>, at Ramaiah Institute of Technology." },
+      { type: "award", text: "<strong>Helios</strong> nominated for the <strong>Best Student Paper Award</strong> at EvoStar Applications 2026." },
+      { type: "role", date: "Jan 2026", text: "Joined <strong>Microsoft Research India</strong> as a Research Intern with Vineeth N Balasubramanian." },
+      { type: "award", text: "Recognized as one of the <strong>EvoStar Outstanding Students of 2026</strong>." },
+      { type: "paper", text: "<strong>Pixels to Layers</strong> accepted as an <strong>Oral</strong> at the AI4CC Workshop, CVPR 2026, and to the CVPR 2026 Demos track." },
+      { type: "paper", text: "<strong>CAMMEL-ViT Net</strong> received an <strong>Oral Accept</strong> at MIUA 2026." },
+      { type: "paper", text: "<strong>VOUCH</strong> accepted to <strong>Findings of AACL-IJCNLP 2026</strong>." },
+      { type: "paper", text: "Journal paper <strong>PI-TFN</strong> published in <strong>Engineering Science and Technology, an International Journal</strong> (Elsevier, Q1)." },
+      { type: "paper", text: "Journal paper <strong>The Anatomy of a Resilient Phishing Detector</strong> published in <strong>Frontiers in Computer Science</strong> (Q2)." }
     ]
   },
   {
     year: 2025,
     items: [
-      { date: "Jul 2025", text: "Selected as an <strong>ACM Summer Uplink Intern</strong>, one of 16 chosen from 600+ applicants across India." },
-      "Received <strong>$50,000</strong> in IBM compute resources for research in space sustainability.",
-      "<strong>1st place</strong> (solo) at the CNS Hackathon with the MITRA AI-safety framework."
+      { type: "role", date: "Jul 2025", text: "Selected as an <strong>ACM Summer Uplink Intern</strong>, one of 16 chosen from 600+ applicants across India." },
+      { type: "grant", text: "Received <strong>$50,000</strong> in IBM compute resources for research in space sustainability." },
+      { type: "award", text: "<strong>1st place</strong> (solo) at the CNS Hackathon with the MITRA AI-safety framework." }
     ]
   },
   {
     year: 2024,
     items: [
-      "<strong>2nd prize</strong> at the ACM Hackathon for CAMMEL-ViT Net.",
-      "<strong>2nd place</strong> among 800+ participants at Whackiest'24 (CodeRIT).",
-      "Regional qualifier at the Solving For India Hackathon (GFG x Google Cloud)."
+      { type: "award", text: "<strong>2nd prize</strong> at the ACM Hackathon for CAMMEL-ViT Net." },
+      { type: "award", text: "<strong>2nd place</strong> among 800+ participants at Whackiest'24 (CodeRIT)." },
+      { type: "award", text: "Regional qualifier at the Solving For India Hackathon (GFG x Google Cloud)." }
     ]
   }
 ];
@@ -242,17 +245,18 @@ const PAPERS = {
 };
 
 const EXPERIENCE = [
-  { role: "Research Intern", org: "Microsoft Research India", dates: "Jan 2026 - present",
+  { role: "Research Intern", org: "Microsoft Research India", short: "MSR India", mark: "MSR", kind: "research", dates: "Jan 2026 - present",
+    links: [{ label: "LEGO blog post", href: "blog/lego/index.html" }],
     text: "With Vineeth N Balasubramanian and Ji Li. Led LEGO (WACV 2027) and the Pixels to Layers decomposition pipeline (CVPR 2026 AI4CC Oral + Demo); working on training-free verification for compositional generalization in image-text models and on evidence-grounded knowledge graphs for lecture slides." },
-  { role: "ACM Summer Uplink Intern", org: "ACM India IKDD", dates: "Jul 2025 - Dec 2025",
+  { role: "ACM Summer Uplink Intern", org: "ACM India IKDD", short: "ACM Uplink", mark: "ACM", kind: "research", dates: "Jul 2025 - Dec 2025",
     text: "One of 16 interns selected from 600+ applicants; Business Guest at Microsoft Research India. Research on diffusion-generated visual content and image decomposition that formed the foundation of Pixels to Layers." },
-  { role: "Samsung PRISM Elite Intern", org: "Samsung Research Institute Bengaluru", dates: "Sep 2025 - Apr 2026",
+  { role: "Samsung PRISM Elite Intern", org: "Samsung Research Institute Bengaluru", short: "Samsung PRISM", logo: "images/logos/samsung.png", kind: "industry", dates: "Sep 2025 - Apr 2026",
     text: "Distributed LoRA for parameter-efficient fine-tuning of large-scale models." },
-  { role: "Data Science Intern", org: "Altqube", dates: "Sep 2024 - Nov 2024",
+  { role: "Data Science Intern", org: "Altqube", short: "Altqube", logo: "images/logos/altqube.png", kind: "industry", dates: "Sep 2024 - Nov 2024",
     text: "YOLOv8 detection of Lumpy Skin Disease in cattle (96% accuracy) and oriented-bounding-box grain-quality analysis." },
-  { role: "Machine Learning Intern", org: "Crisant Technologies", dates: "2023 - 2024",
+  { role: "Machine Learning Intern", org: "Crisant Technologies", short: "Crisant", logo: "images/logos/crisant.png", kind: "industry", dates: "2023 - 2024",
     text: "Fine-tuned mT5 for English-to-Kannada transliteration for a Karnataka Government project." },
-  { role: "Research Intern", org: "ISRO LEOS", dates: "Mar 2023 - Aug 2023",
+  { role: "Research Intern", org: "ISRO LEOS", short: "ISRO LEOS", mark: "ISRO", kind: "research", dates: "Mar 2023 - Aug 2023",
     text: "LiDAR-based boundary estimation for spacecraft docking, including relative roll, pitch and yaw estimation." }
 ];
 
